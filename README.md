@@ -1,4 +1,4 @@
-## @keiser/metrics-sdk-typescript@5.10.1
+## @keiser/metrics-sdk-typescript@5.11.0
 
 ## Project
 This SDK facilitates communication between a client system (_ie: phone app, website, server_) and [Keiser Metrics](https://metrics.keiser.com). The SDK is written in [TypeScript](https://www.typescriptlang.org) and supports both [browser](https://caniuse.com/#feat=es6) and [NodeJS](https://nodejs.org) platforms.
@@ -9,7 +9,7 @@ This SDK facilitates communication between a client system (_ie: phone app, webs
 Navigate to the folder of your consuming project and install with [npm](https://www.npmjs.com/):
 
 ```
-npm install @keiser/metrics-sdk-typescript@5.10.1 --save
+npm install @keiser/metrics-sdk-typescript@5.11.0 --save
 ```
 
 
@@ -189,6 +189,9 @@ Method | HTTP request | Description
 [**facilityRelationshipNovaStaffInvite**](docs/MetricsApi.md#facilityRelationshipNovaStaffInvite) | **POST** /facility/relationship/nova/staff/invite | Invite a nova staff member by email
 [**facilityRelationshipNovaStaffReactivate**](docs/MetricsApi.md#facilityRelationshipNovaStaffReactivate) | **POST** /facility/relationship/nova/staff/{facilityRelationshipId}/reactivate | Reactivate a facility relationship
 [**facilityRelationshipNovaStaffUpdate**](docs/MetricsApi.md#facilityRelationshipNovaStaffUpdate) | **PUT** /facility/relationship/nova/staff/{facilityRelationshipId} | Update a Nova staff relationship and profile fields
+[**facilityRelationshipOnboardingReset**](docs/MetricsApi.md#facilityRelationshipOnboardingReset) | **DELETE** /facility/relationship/onboarding | Clear the session user\&#39;s staff onboarding progress at the session facility
+[**facilityRelationshipOnboardingShow**](docs/MetricsApi.md#facilityRelationshipOnboardingShow) | **GET** /facility/relationship/onboarding | Show the session user\&#39;s staff onboarding progress at the session facility
+[**facilityRelationshipOnboardingUpdate**](docs/MetricsApi.md#facilityRelationshipOnboardingUpdate) | **PUT** /facility/relationship/onboarding | Record the session user\&#39;s staff onboarding progress at the session facility (exactly one of: step + state, closed, dismissed)
 [**facilityRelationshipRequestFacilityCreate**](docs/MetricsApi.md#facilityRelationshipRequestFacilityCreate) | **POST** /facility/relationship-request | Create a facility relationship request (Facility to User)
 [**facilityRelationshipRequestFacilityList**](docs/MetricsApi.md#facilityRelationshipRequestFacilityList) | **GET** /facility/relationship-request/list | List facility relationship requests (User to Facility)
 [**facilityRelationshipRequestFacilityShow**](docs/MetricsApi.md#facilityRelationshipRequestFacilityShow) | **GET** /facility/relationship-request | Show a facility relationship request (User to Facility)
@@ -366,7 +369,7 @@ Method | HTTP request | Description
 [**strengthExerciseVariantDelete**](docs/MetricsApi.md#strengthExerciseVariantDelete) | **DELETE** /strength-exercise/variant/{id} | Delete a strength exercise variant
 [**strengthExerciseVariantList**](docs/MetricsApi.md#strengthExerciseVariantList) | **GET** /strength-exercise/variant/list | List strength exercise variants
 [**strengthExerciseVariantShow**](docs/MetricsApi.md#strengthExerciseVariantShow) | **GET** /strength-exercise/variant | Show a strength exercise variant
-[**strengthExerciseVariantUpdate**](docs/MetricsApi.md#strengthExerciseVariantUpdate) | **PUT** /strength-exercise/variant/{id} | Update a strength exercise variant
+[**strengthExerciseVariantUpdate**](docs/MetricsApi.md#strengthExerciseVariantUpdate) | **PUT** /strength-exercise/variant/{id} | Update a strength exercise variant. Changing the variant type or attachment replaces the variant, so the returned id can differ from the requested one.
 [**strengthMachineDataSetCreate**](docs/MetricsApi.md#strengthMachineDataSetCreate) | **POST** /strength-machine-data-set | Create a strength machine data set
 [**strengthMachineDataSetCreateA500**](docs/MetricsApi.md#strengthMachineDataSetCreateA500) | **POST** /strength-machine-data-set/a500 | Create a strength machine data set from an A500 machine
 [**strengthMachineDataSetDelete**](docs/MetricsApi.md#strengthMachineDataSetDelete) | **DELETE** /strength-machine-data-set/{id} | Delete a strength machine data set
@@ -566,6 +569,9 @@ Method | HTTP request | Description
  - [FacilityProfileResponse](docs/FacilityProfileResponse.md)
  - [FacilityRelationshipData](docs/FacilityRelationshipData.md)
  - [FacilityRelationshipNovaStaffInviteResponse](docs/FacilityRelationshipNovaStaffInviteResponse.md)
+ - [FacilityRelationshipOnboardingData](docs/FacilityRelationshipOnboardingData.md)
+ - [FacilityRelationshipOnboardingFacilityData](docs/FacilityRelationshipOnboardingFacilityData.md)
+ - [FacilityRelationshipOnboardingResponse](docs/FacilityRelationshipOnboardingResponse.md)
  - [FacilityRelationshipRequestData](docs/FacilityRelationshipRequestData.md)
  - [FacilityRelationshipRequestListResponse](docs/FacilityRelationshipRequestListResponse.md)
  - [FacilityRelationshipRequestListResponseMeta](docs/FacilityRelationshipRequestListResponseMeta.md)
@@ -668,6 +674,8 @@ Method | HTTP request | Description
  - [OAuthServiceSorting](docs/OAuthServiceSorting.md)
  - [OauthResponse](docs/OauthResponse.md)
  - [OauthTokenResponse](docs/OauthTokenResponse.md)
+ - [OnboardingStepState](docs/OnboardingStepState.md)
+ - [OnboardingStepStates](docs/OnboardingStepStates.md)
  - [PowerRegression](docs/PowerRegression.md)
  - [PrimaryEmailAddressData](docs/PrimaryEmailAddressData.md)
  - [PrimaryEmailAddressResponse](docs/PrimaryEmailAddressResponse.md)

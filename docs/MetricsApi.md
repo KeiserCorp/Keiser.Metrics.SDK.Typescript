@@ -134,6 +134,9 @@ Method | HTTP request | Description
 [**facilityRelationshipNovaStaffInvite**](MetricsApi.md#facilityRelationshipNovaStaffInvite) | **POST** /facility/relationship/nova/staff/invite | Invite a nova staff member by email
 [**facilityRelationshipNovaStaffReactivate**](MetricsApi.md#facilityRelationshipNovaStaffReactivate) | **POST** /facility/relationship/nova/staff/{facilityRelationshipId}/reactivate | Reactivate a facility relationship
 [**facilityRelationshipNovaStaffUpdate**](MetricsApi.md#facilityRelationshipNovaStaffUpdate) | **PUT** /facility/relationship/nova/staff/{facilityRelationshipId} | Update a Nova staff relationship and profile fields
+[**facilityRelationshipOnboardingReset**](MetricsApi.md#facilityRelationshipOnboardingReset) | **DELETE** /facility/relationship/onboarding | Clear the session user\&#39;s staff onboarding progress at the session facility
+[**facilityRelationshipOnboardingShow**](MetricsApi.md#facilityRelationshipOnboardingShow) | **GET** /facility/relationship/onboarding | Show the session user\&#39;s staff onboarding progress at the session facility
+[**facilityRelationshipOnboardingUpdate**](MetricsApi.md#facilityRelationshipOnboardingUpdate) | **PUT** /facility/relationship/onboarding | Record the session user\&#39;s staff onboarding progress at the session facility (exactly one of: step + state, closed, dismissed)
 [**facilityRelationshipRequestFacilityCreate**](MetricsApi.md#facilityRelationshipRequestFacilityCreate) | **POST** /facility/relationship-request | Create a facility relationship request (Facility to User)
 [**facilityRelationshipRequestFacilityList**](MetricsApi.md#facilityRelationshipRequestFacilityList) | **GET** /facility/relationship-request/list | List facility relationship requests (User to Facility)
 [**facilityRelationshipRequestFacilityShow**](MetricsApi.md#facilityRelationshipRequestFacilityShow) | **GET** /facility/relationship-request | Show a facility relationship request (User to Facility)
@@ -311,7 +314,7 @@ Method | HTTP request | Description
 [**strengthExerciseVariantDelete**](MetricsApi.md#strengthExerciseVariantDelete) | **DELETE** /strength-exercise/variant/{id} | Delete a strength exercise variant
 [**strengthExerciseVariantList**](MetricsApi.md#strengthExerciseVariantList) | **GET** /strength-exercise/variant/list | List strength exercise variants
 [**strengthExerciseVariantShow**](MetricsApi.md#strengthExerciseVariantShow) | **GET** /strength-exercise/variant | Show a strength exercise variant
-[**strengthExerciseVariantUpdate**](MetricsApi.md#strengthExerciseVariantUpdate) | **PUT** /strength-exercise/variant/{id} | Update a strength exercise variant
+[**strengthExerciseVariantUpdate**](MetricsApi.md#strengthExerciseVariantUpdate) | **PUT** /strength-exercise/variant/{id} | Update a strength exercise variant. Changing the variant type or attachment replaces the variant, so the returned id can differ from the requested one.
 [**strengthMachineDataSetCreate**](MetricsApi.md#strengthMachineDataSetCreate) | **POST** /strength-machine-data-set | Create a strength machine data set
 [**strengthMachineDataSetCreateA500**](MetricsApi.md#strengthMachineDataSetCreateA500) | **POST** /strength-machine-data-set/a500 | Create a strength machine data set from an A500 machine
 [**strengthMachineDataSetDelete**](MetricsApi.md#strengthMachineDataSetDelete) | **DELETE** /strength-machine-data-set/{id} | Delete a strength machine data set
@@ -7371,6 +7374,153 @@ Name | Type | Description  | Notes
 ### Return type
 
 **FacilityRelationshipResponse**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **facilityRelationshipOnboardingReset**
+> FacilityRelationshipOnboardingResponse facilityRelationshipOnboardingReset()
+
+
+### Example
+
+
+```typescript
+import { MetricsApi } from '@keiser/metrics-sdk-typescript';
+import * as fs from 'fs';
+
+const api = new MetricsApi();
+
+let body:MetricsApiFacilityRelationshipOnboardingResetRequest = {
+  // string (optional)
+  apiVersion: apiVersion_example,
+};
+
+try {
+  const data = await api.facilityRelationshipOnboardingReset(body);
+  console.log('API called successfully. Returned data: ' + data);
+} catch (error) {
+  console.error(error);
+}
+```
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **apiVersion** | [**string**] |  | (optional) defaults to undefined
+
+
+### Return type
+
+**FacilityRelationshipOnboardingResponse**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **facilityRelationshipOnboardingShow**
+> FacilityRelationshipOnboardingResponse facilityRelationshipOnboardingShow()
+
+
+### Example
+
+
+```typescript
+import { MetricsApi } from '@keiser/metrics-sdk-typescript';
+import * as fs from 'fs';
+
+const api = new MetricsApi();
+
+let body:MetricsApiFacilityRelationshipOnboardingShowRequest = {
+  // string (optional)
+  apiVersion: apiVersion_example,
+};
+
+try {
+  const data = await api.facilityRelationshipOnboardingShow(body);
+  console.log('API called successfully. Returned data: ' + data);
+} catch (error) {
+  console.error(error);
+}
+```
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **apiVersion** | [**string**] |  | (optional) defaults to undefined
+
+
+### Return type
+
+**FacilityRelationshipOnboardingResponse**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **facilityRelationshipOnboardingUpdate**
+> FacilityRelationshipOnboardingResponse facilityRelationshipOnboardingUpdate()
+
+
+### Example
+
+
+```typescript
+import { MetricsApi } from '@keiser/metrics-sdk-typescript';
+import * as fs from 'fs';
+
+const api = new MetricsApi();
+
+let body:MetricsApiFacilityRelationshipOnboardingUpdateRequest = {
+  // boolean (optional)
+  closed: true,
+  // boolean (optional)
+  dismissed: true,
+  // string (optional)
+  state: state_example,
+  // string (optional)
+  step: step_example,
+  // string (optional)
+  apiVersion: apiVersion_example,
+};
+
+try {
+  const data = await api.facilityRelationshipOnboardingUpdate(body);
+  console.log('API called successfully. Returned data: ' + data);
+} catch (error) {
+  console.error(error);
+}
+```
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **closed** | [**boolean**] |  | (optional) defaults to undefined
+ **dismissed** | [**boolean**] |  | (optional) defaults to undefined
+ **state** | [**string**] | Allowed values: done, skipped | (optional) defaults to undefined
+ **step** | [**string**] | Allowed values: facilitySettings, registerEquipment, inviteTeam, addMembers, coreTraining | (optional) defaults to undefined
+ **apiVersion** | [**string**] |  | (optional) defaults to undefined
+
+
+### Return type
+
+**FacilityRelationshipOnboardingResponse**
 
 ### Authorization
 
@@ -20662,6 +20812,8 @@ let body:MetricsApiWorkoutSetCreateRequest = {
   apiVersion: apiVersion_example,
   // number (optional)
   exerciseId: 8.14,
+  // number (optional)
+  exerciseVariantId: 8.14,
 };
 
 try {
@@ -20682,7 +20834,8 @@ Name | Type | Description  | Notes
  **startedAt** | [**Date**] |  | defaults to undefined
  **workoutSetData** | [**Blob**] | gzip-compressed JSON (application/gzip) | defaults to undefined
  **apiVersion** | [**string**] |  | (optional) defaults to undefined
- **exerciseId** | [**number**] |  | (optional) defaults to undefined
+ **exerciseId** | [**number**] | Strength exercise id. Sent by older firmware; ignored when exerciseVariantId resolves. | (optional) defaults to undefined
+ **exerciseVariantId** | [**number**] | Strength exercise variant id. Takes precedence over exerciseId; the set\\\&#39;s exercise is taken from the variant. | (optional) defaults to undefined
 
 
 ### Return type
@@ -20900,6 +21053,8 @@ let body:MetricsApiWorkoutSetUpdateRequest = {
   apiVersion: apiVersion_example,
   // number (optional)
   exerciseId: 8.14,
+  // number (optional)
+  exerciseVariantId: 8.14,
 };
 
 try {
@@ -20919,7 +21074,8 @@ Name | Type | Description  | Notes
  **userId** | [**number**] |  | defaults to undefined
  **workoutSetData** | [**Blob**] | gzip-compressed JSON (application/gzip) | defaults to undefined
  **apiVersion** | [**string**] |  | (optional) defaults to undefined
- **exerciseId** | [**number**] |  | (optional) defaults to undefined
+ **exerciseId** | [**number**] | Strength exercise id. Sent by older firmware; ignored when exerciseVariantId resolves. | (optional) defaults to undefined
+ **exerciseVariantId** | [**number**] | Strength exercise variant id. Takes precedence over exerciseId; the set\\\&#39;s exercise is taken from the variant. | (optional) defaults to undefined
 
 
 ### Return type
